@@ -7,14 +7,14 @@
   <meta charset="utf-8">
 
 
-  <title> BLEH | OOP: concise version</title>
+  <title> iameo | OOP: concise version</title>
 
 
   <meta name="HandheldFriendly" content="True" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/> 
   <meta name="referrer" content="origin" />
   <meta name="generator" content="Pelican" />
-  <link href="/" rel="canonical" />
+  <link href="https://iameo.github.io/" rel="canonical" />
 
 
   <!--MATHJAX-->
@@ -30,6 +30,8 @@
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
   <!-- Feed -->
+        <link href="https://iameo.github.io/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="iameo Full Atom Feed" />
+          <link href="https://iameo.github.io/feeds/machine-learning.atom.xml" type="application/atom+xml" rel="alternate" title="iameo Categories Atom Feed" />
 
   <!-- CSS for fontawesome and animate -->
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
@@ -37,13 +39,13 @@
 
 
   <!-- Jupyter css and customized css -->
-  <link href="/theme/css/ipynb.css" type="text/css" rel="stylesheet">
-  <link href="/theme/css/style.css" type="text/css" rel="stylesheet">
+  <link href="https://iameo.github.io/theme/css/ipynb.css" type="text/css" rel="stylesheet">
+  <link href="https://iameo.github.io/theme/css/style.css" type="text/css" rel="stylesheet">
 
 
 
  <!-- Code highlight color scheme -->
-      <link href="/theme/css/code_blocks/github.css" rel="stylesheet">
+      <link href="https://iameo.github.io/theme/css/code_blocks/github.css" rel="stylesheet">
 
 
   <!-- CSS OVERRIDE -->
@@ -56,19 +58,23 @@
   <!-- require -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <!-- JQuery  --> 
-  <script src="https://code.jquery.com/jquery-3.5.1.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@4.1.0/dist/jquery.min.js" integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
 
   <!-- plotly -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/1.54.0/plotly.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.1/plotly.min.js" integrity="sha256-NnoL8pAfzgliql63sjE7gLCeB/sUorGXAyGHF7sh208=" crossorigin="anonymous"></script>
+  <script>
+    // Charts in notebooks load Plotly through require(["plotly"]).
+    define("plotly", [], () => window.Plotly);
+  </script>
 
 
   
 
-  <link href="/blog/2021/02/03/oop-concise-version/" rel="canonical" />
+  <link href="https://iameo.github.io/blog/2021/02/03/oop-concise-version/" rel="canonical" />
 
     <meta name="description" content="Glimpse of Object Oriented Programming">
 
-    <meta name="author" content="Emmanuel Okwudike">
+    <meta name="author" content="Emmanuelo">
 
     <meta name="tags" content="OOP">
     <meta name="tags" content="math">
@@ -80,15 +86,15 @@
 
 
 <!-- Open Graph -->
-<meta property="og:site_name" content="bleh"/>
+<meta property="og:site_name" content="iameo"/>
 <meta property="og:title" content="OOP: concise version"/>
 <meta property="og:description" content="Glimpse of Object Oriented Programming"/>
 <meta property="og:locale" content="en_US"/>
-<meta property="og:url" content="/blog/2021/02/03/oop-concise-version/"/>
+<meta property="og:url" content="https://iameo.github.io/blog/2021/02/03/oop-concise-version/"/>
 <meta property="og:type" content="article"/>
 <meta property="article:published_time" content="2021-02-03 10:15:00+01:00"/>
 <meta property="article:modified_time" content=""/>
-<meta property="article:author" content="/author/emmanuel-okwudike.html">
+<meta property="article:author" content="https://iameo.github.io/author/emmanuelo.html">
 <meta property="article:section" content="Machine Learning"/>
 <meta property="article:tag" content="OOP"/>
 <meta property="article:tag" content="math"/>
@@ -108,12 +114,12 @@
   "dateModified": "",
   "author": {
     "@type": "Person",
-    "name": "Emmanuel Okwudike",
-    "url": "/author/emmanuel-okwudike.html"
+    "name": "Emmanuelo",
+    "url": "https://iameo.github.io/author/emmanuelo.html"
   },
   "image": "",
-  "url": "/blog/2021/02/03/oop-concise-version/",
-  "description": "/*! * * IPython notebook * */ /* CSS font colors for translated ANSI escape sequences */ /* The color values are a mix of..."
+  "url": "https://iameo.github.io/blog/2021/02/03/oop-concise-version/",
+  "description": "I'm always quick to recommend Fluent Python as one of the few books when asked "What book should I read to become a good(or better)..."
 }
 </script>
 </head>
@@ -126,7 +132,7 @@
     <p class="nav-label">Menu</p>
     <ul>
 
-              <li role="presentation"><a href="/pages/contact-me.html">Contact Me</a></li>
+              <li role="presentation"><a href="https://iameo.github.io/pages/contact-me.html">Contact Me</a></li>
 
     </ul>
   </div>
@@ -139,7 +145,7 @@
     <!-- Page Header -->
         <nav id="navigation">
             <span id="home-button" class="nav-button">
-                <a class="home-button" href="/" title="Home"><i class="ic ic-arrow-left"></i> Home</a>
+                <a class="home-button" href="https://iameo.github.io/" title="Home"><i class="ic ic-arrow-left"></i> Home</a>
             </span>
           <span id="menu-button" class="nav-button">
             <a class="menu-button"><i class="ic ic-menu"></i> Menu</a>
@@ -161,12 +167,508 @@
   
         <span class="post-meta">
 	    <i class="fa fa-user"></i>
-                <a href="/author/emmanuel-okwudike.html">Emmanuel Okwudike</a>
+                <a href="https://iameo.github.io/author/emmanuelo.html">Emmanuelo</a>
             | <i class="fa fa-calendar"></i> <time datetime="Wed 03 February 2021">Wed 03 February 2021</time>
         </span>
 
     </header>
-	 <style type="text/css">/*!
+	 <div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>I'm always quick to recommend Fluent Python as one of the few books when asked "What book should I read to become a good(or better) Python programmer", and that's largely due to its easy absorption; the contents in the book, not the book itself. (Although, I am yet to try the latter)</p>
+<p>In the case of validating my taste in finer Python books, I suppose Python Cookbook, Learn Python the Hard Way, and Eric's Python Crash Course book amongst others are in my arsenal.</p>
+<p>Going forward, I'll be taking one excerpt code from the Fluent Python book in order to explain some Python object mechanisms then we code our very own class. You do not need the book to follow through but I would suggest buying one to go through other code listings. (Not advertising!)</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>The one borrowed code listing and our very own example are largely OOP based so the entirety of this article will build around that. A good time to learn (more*) about objects, property, classmethod, staticmethod, and a couple more(Inheritance intentionally left out).</p>
+<h4 id="OOP:">OOP:<a class="anchor-link" href="#OOP:">¶</a></h4><p>This is a method of structuring a program by bundling related properties and behaviors into individual objects. The way of setting up an object is really in the definitive example of say, OOP is an approach for modeling concrete, real-world things; for instance, an object could represent a car with <strong>properties</strong> such as model, color and manufacture year, and <strong>behavior</strong> like accelerating, de-accelerating and opening doors.</p>
+<h4 id="classmethod">classmethod<a class="anchor-link" href="#classmethod">¶</a></h4><p>A classmethod is a method that is bound to a class rather than its object. classmethod receives the class itself as the first argument in place on an instance(self). They are <em>commonly</em> identified by the decorator <strong>@classmethod</strong> on the method. You could also declare a class method anywhere outside the class using:</p>
+<h4 id="staticmethod">staticmethod<a class="anchor-link" href="#staticmethod">¶</a></h4><p>A staticmethod unlike a classmethod is not bounded to its class. It's pretty much a function* housed in a class, and as might as well be defined at the module level.
+So what really is a class? A class is used to create user-defined data structures. Classes define functions called methods(typical functions but inside a class), which are responsible for identifying behaviors and actions that an object created from that class can adhere to.
+Classes hold no real data but when instantiated(making an instance of that class), real data are provided when need be.
+A simple class structure could be seen below:</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [1]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SimpleClass</span><span class="p">:</span>
+    <span class="k">pass</span>
+
+
+<span class="c1">#make an instance of the above class</span>
+<span class="n">simple_class</span> <span class="o">=</span> <span class="n">SimpleClass</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [2]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1">#classmethod | staticmethod</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Sample</span><span class="p">:</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">klassmethod</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">args</span>
+    
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">statmethod</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">args</span>
+
+
+<span class="c1">#attached to class Sample</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Sample</span><span class="o">.</span><span class="n">klassmethod</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">))</span>
+
+<span class="c1">#not attached to class, only shows arguments</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Sample</span><span class="o">.</span><span class="n">statmethod</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>(&lt;class '__main__.Sample'&gt;, 'hello')
+('hello',)
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [ ]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>I can think of plenty of ways using the classmethod but not so much on the staticmethod. Let's move on to building another class, the one from the book. A two-dimensional Vector class. Do note that I added to the original code to fit our case even more.</p>
+<p>We want this vector class to be able to get its magnitude and angle, compare with other vector class instances, build an instance using external data, and unpack(x,y = vector(2.3, 4.3)) - hence making it iterable.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [3]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [4]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Vector2d</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A two dimensional vector class that does vector stuff"""</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+        
+    <span class="c1">#instA == instB</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">==</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+    
+    <span class="c1">#iterable for unpacking purposes</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">))</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">className</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
+        <span class="k">return</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">(</span><span class="si">{!r}</span><span class="s1">, </span><span class="si">{!r}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">className</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="p">)</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
+    
+    <span class="c1">#magnitude</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__abs__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+    
+    <span class="c1">#angle</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">angle</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+    
+    <span class="c1">#True for positive nonzeros</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__bool__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
+    
+    <span class="c1">#make instance using external data</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">external</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>Pretty straightforward! We shall now move to test this class out.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [5]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">vect_one</span> <span class="o">=</span> <span class="n">Vector2d</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">vect_one</span> <span class="c1">#calls __repr__; print(vect_one) calls __str__</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt output_prompt">Out[5]:</div>
+<div class="output_text output_subarea output_execute_result">
+<pre>Vector2d(3.0, 9.0)</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [6]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1">#calculate magnitude</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"vect_one has a magntiude of </span><span class="si">{:.3f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">vect_one</span><span class="p">)))</span>
+
+<span class="c1">#calculate angle</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"..and an angle of </span><span class="si">{:.2f}</span><span class="s2"> degrees"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">vect_one</span><span class="o">.</span><span class="n">angle</span><span class="p">()))</span>
+
+<span class="sd">'''since we included __eq__ in the class we can use that to\</span>
+<span class="sd">test out the class method external; compare values'''</span>
+
+<span class="n">vect_two</span> <span class="o">=</span>  <span class="n">Vector2d</span><span class="o">.</span><span class="n">external</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span><span class="mi">8</span><span class="p">])</span>
+<span class="n">vect_one</span> <span class="o">==</span> <span class="n">vect_two</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Vect_one: "</span><span class="p">,</span><span class="n">vect_one</span><span class="p">,</span> <span class="s2">"&amp; Vect_two: "</span><span class="p">,</span> <span class="n">vect_two</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>vect_one has a magntiude of 9.487
+..and an angle of 1.25 degrees
+Vect_one:  (3.0, 9.0) &amp; Vect_two:  (3.0, 8.0)
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [ ]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>No hassle! Let's try to explain some bits that MIGHT be confusing.</p>
+<p><strong><strong>abs</strong></strong>, just like the rest with double underscores on both ends is called magic methods (or dunder methods). <em><strong>abs</strong></em> is an absolute operator for numbers; it returns a positive value if provided a negative value; abs(-5) returns 5. This magic method won't serve any immediate goal in our vector class as it's quite okay to have negative values instead we retrofitted it to serve as our magnitude method.</p>
+<p>The <em>external</em> method, which as we saw is a class method and already explained. It simply allows for making instances. An example of this would be:</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [7]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1">#external csv file imported</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">vec_file</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"XYs.csv"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [8]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">Vector2d</span><span class="o">.</span><span class="n">external</span><span class="p">(</span><span class="n">vec_file</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="p">:])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt output_prompt">Out[8]:</div>
+<div class="output_text output_subarea output_execute_result">
+<pre>Vector2d(1.0, 6.0)</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>This is just the basic use of class methods, and if you'd like to see something interesting check the datetime package.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [ ]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [ ]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p>Now, let's make an object person that can use the Vector class; our very own code example.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [9]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">JohnPerson</span><span class="p">:</span>
+    <span class="n">NAME</span> <span class="o">=</span> <span class="s1">'John'</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vectorX</span><span class="p">,</span> <span class="n">vectorY</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">X</span> <span class="o">=</span> <span class="n">vectorX</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Y</span> <span class="o">=</span> <span class="n">vectorY</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">use_vector</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">vector</span> <span class="o">=</span> <span class="n">Vector2d</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Y</span><span class="p">)</span>  <span class="c1">#1*</span>
+        <span class="k">return</span> <span class="n">vector</span>
+    
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name_of_person</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">NAME</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1">#vector's str returns a tuple only</span>
+        <span class="k">return</span> <span class="s2">"My name is </span><span class="si">{0}</span><span class="s2"> person and I just instanced Vector</span><span class="si">{1}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">JohnPerson</span><span class="o">.</span><span class="n">name_of_person</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_vector</span><span class="p">())</span>
+    
+    <span class="fm">__repr__</span> <span class="o">=</span> <span class="fm">__str__</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p><em>1* : Read on <a href="https://realpython.com/inheritance-composition-python/">composition</a></em></p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [10]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">person1</span> <span class="o">=</span> <span class="n">JohnPerson</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">person2</span> <span class="o">=</span> <span class="n">JohnPerson</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [11]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">person1</span><span class="o">.</span><span class="n">name_of_person</span><span class="p">(),</span> <span class="n">person2</span><span class="o">.</span><span class="n">name_of_person</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt output_prompt">Out[11]:</div>
+<div class="output_text output_subarea output_execute_result">
+<pre>('John', 'John')</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [12]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">person1</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt output_prompt">Out[12]:</div>
+<div class="output_text output_subarea output_execute_result">
+<pre>My name is John person and I just instanced Vector(4.0, 5.0)</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [13]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">person1</span><span class="o">.</span><span class="n">NAME</span> <span class="o">=</span> <span class="s2">"Fred"</span> <span class="c1">#change person1's NAME to Fred; won't work as intended</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">person1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>My name is John person and I just instanced Vector(4.0, 5.0)
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [14]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1">#shows Fred still as it references the JohnPerson class itself, not the instance</span>
+<span class="n">person1</span><span class="o">.</span><span class="n">NAME</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt output_prompt">Out[14]:</div>
+<div class="output_text output_subarea output_execute_result">
+<pre>'Fred'</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [15]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">person2</span><span class="o">.</span><span class="n">NAME</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt output_prompt">Out[15]:</div>
+<div class="output_text output_subarea output_execute_result">
+<pre>'John'</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h5 id="Conclusion:">Conclusion:<a class="anchor-link" href="#Conclusion:">¶</a></h5><p>Do not let OOP frustrate you.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h5 id="References:">References:<a class="anchor-link" href="#References:">¶</a></h5><ul>
+<li>Lucaino's <a href="https://www.oreilly.com/library/view/fluent-python/9781491946237/">Fluent Python</a></li>
+<li>Classmethod on <a href="https://www.programiz.com/python-programming/methods/built-in/classmethod">Programiz</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered">
+<div class="input">
+<div class="prompt input_prompt">In [ ]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<style>/*!
 *
 * IPython notebook
 *
@@ -1208,8 +1710,7 @@ h6:hover .anchor-link {
   font-size: 100%;
   font-style: italic;
 }
-</style>
-<style type="text/css">.highlight .hll { background-color: #ffffcc }
+.highlight .hll { background-color: #ffffcc }
 .highlight  { background: #f8f8f8; }
 .highlight .c { color: #408080; font-style: italic } /* Comment */
 .highlight .err { border: 1px solid #FF0000 } /* Error */
@@ -1277,636 +1778,8 @@ h6:hover .anchor-link {
 .highlight .vg { color: #19177C } /* Name.Variable.Global */
 .highlight .vi { color: #19177C } /* Name.Variable.Instance */
 .highlight .vm { color: #19177C } /* Name.Variable.Magic */
-.highlight .il { color: #666666 } /* Literal.Number.Integer.Long */</style><div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
-</div><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<p>I'm always quick to recommend Fluent Python as one of the few books when asked "What book should I read to become a good(or better) Python programmer", and that's largely due to its easy absorption; the contents in the book, not the book itself. (Although, I am yet to try the latter)</p>
-<p>In the case of validating my taste in finer Python books, I suppose Python Cookbook, Learn Python the Hard Way, and Eric's Python Crash Course book amongst others are in my arsenal.</p>
-<p>Going forward, I'll be taking one excerpt code from the Fluent Python book in order to explain some Python object mechanisms then we code our very own class. You do not need the book to follow through but I would suggest buying one to go through other code listings. (Not advertising!)</p>
-
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
-</div><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<p>The one borrowed code listing and our very own example are largely OOP based so the entirety of this article will build around that. A good time to learn (more*) about objects, property, classmethod, staticmethod, and a couple more(Inheritance intentionally left out).</p>
-<h4 id="OOP:">OOP:<a class="anchor-link" href="#OOP:">&#182;</a></h4><p>This is a method of structuring a program by bundling related properties and behaviors into individual objects. The way of setting up an object is really in the definitive example of say, OOP is an approach for modeling concrete, real-world things; for instance, an object could represent a car with <strong>properties</strong> such as model, color and manufacture year, and <strong>behavior</strong> like accelerating, de-accelerating and opening doors.</p>
-<h4 id="classmethod">classmethod<a class="anchor-link" href="#classmethod">&#182;</a></h4><p>A classmethod is a method that is bound to a class rather than its object. classmethod receives the class itself as the first argument in place on an instance(self). They are <em>commonly</em> identified by the decorator <strong>@classmethod</strong> on the method. You could also declare a class method anywhere outside the class using:</p>
-<h4 id="staticmethod">staticmethod<a class="anchor-link" href="#staticmethod">&#182;</a></h4><p>A staticmethod unlike a classmethod is not bounded to its class. It's pretty much a function* housed in a class, and as might as well be defined at the module level.
-So what really is a class? A class is used to create user-defined data structures. Classes define functions called methods(typical functions but inside a class), which are responsible for identifying behaviors and actions that an object created from that class can adhere to.
-Classes hold no real data but when instantiated(making an instance of that class), real data are provided when need be.
-A simple class structure could be seen below:</p>
-
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[1]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="k">class</span> <span class="nc">SimpleClass</span><span class="p">:</span>
-    <span class="k">pass</span>
-
-
-<span class="c1">#make an instance of the above class</span>
-<span class="n">simple_class</span> <span class="o">=</span> <span class="n">SimpleClass</span><span class="p">()</span>
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[2]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="c1">#classmethod | staticmethod</span>
-
-<span class="k">class</span> <span class="nc">Sample</span><span class="p">:</span>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">klassmethod</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">args</span>
-    
-    <span class="nd">@staticmethod</span>
-    <span class="k">def</span> <span class="nf">statmethod</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">args</span>
-
-
-<span class="c1">#attached to class Sample</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">Sample</span><span class="o">.</span><span class="n">klassmethod</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">))</span>
-
-<span class="c1">#not attached to class, only shows arguments</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">Sample</span><span class="o">.</span><span class="n">statmethod</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">))</span>
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-<div class="output_wrapper">
-<div class="output">
-
-
-<div class="output_area">
-
-    <div class="prompt"></div>
-
-
-<div class="output_subarea output_stream output_stdout output_text">
-<pre>(&lt;class &#39;__main__.Sample&#39;&gt;, &#39;hello&#39;)
-(&#39;hello&#39;,)
-</pre>
-</div>
-</div>
-
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[&nbsp;]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span> 
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
-</div><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<p>I can think of plenty of ways using the classmethod but not so much on the staticmethod. Let's move on to building another class, the one from the book. A two-dimensional Vector class. Do note that I added to the original code to fit our case even more.</p>
-<p>We want this vector class to be able to get its magnitude and angle, compare with other vector class instances, build an instance using external data, and unpack(x,y = vector(2.3, 4.3)) - hence making it iterable.</p>
-
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[3]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">math</span>
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[4]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="k">class</span> <span class="nc">Vector2d</span><span class="p">:</span>
-    <span class="sd">&quot;&quot;&quot;A two dimensional vector class that does vector stuff&quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
-        
-    <span class="c1">#instA == instB</span>
-    <span class="k">def</span> <span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">==</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-    
-    <span class="c1">#iterable for unpacking purposes</span>
-    <span class="k">def</span> <span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="p">(</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">))</span>
-    
-    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">className</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
-        <span class="k">return</span> <span class="s1">&#39;</span><span class="si">{}</span><span class="s1">(</span><span class="si">{!r}</span><span class="s1">, </span><span class="si">{!r}</span><span class="s1">)&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">className</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="p">)</span>
-    
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
-    
-    <span class="c1">#magnitude</span>
-    <span class="k">def</span> <span class="fm">__abs__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
-    
-    <span class="c1">#angle</span>
-    <span class="k">def</span> <span class="nf">angle</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
-    
-    <span class="c1">#True for positive nonzeros</span>
-    <span class="k">def</span> <span class="fm">__bool__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
-    
-    <span class="c1">#make instance using external data</span>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">external</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> 
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
-</div><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<p>Pretty straightforward! We shall now move to test this class out.</p>
-
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[5]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">vect_one</span> <span class="o">=</span> <span class="n">Vector2d</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">9</span><span class="p">)</span>
-<span class="n">vect_one</span> <span class="c1">#calls __repr__; print(vect_one) calls __str__</span>
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-<div class="output_wrapper">
-<div class="output">
-
-
-<div class="output_area">
-
-    <div class="prompt output_prompt">Out[5]:</div>
-
-
-
-
-<div class="output_text output_subarea output_execute_result">
-<pre>Vector2d(3.0, 9.0)</pre>
-</div>
-
-</div>
-
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[6]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="c1">#calculate magnitude</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;vect_one has a magntiude of </span><span class="si">{:.3f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">vect_one</span><span class="p">)))</span>
-
-<span class="c1">#calculate angle</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;..and an angle of </span><span class="si">{:.2f}</span><span class="s2"> degrees&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">vect_one</span><span class="o">.</span><span class="n">angle</span><span class="p">()))</span>
-
-<span class="sd">&#39;&#39;&#39;since we included __eq__ in the class we can use that to\</span>
-<span class="sd">test out the class method external; compare values&#39;&#39;&#39;</span>
-
-<span class="n">vect_two</span> <span class="o">=</span>  <span class="n">Vector2d</span><span class="o">.</span><span class="n">external</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span><span class="mi">8</span><span class="p">])</span>
-<span class="n">vect_one</span> <span class="o">==</span> <span class="n">vect_two</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Vect_one: &quot;</span><span class="p">,</span><span class="n">vect_one</span><span class="p">,</span> <span class="s2">&quot;&amp; Vect_two: &quot;</span><span class="p">,</span> <span class="n">vect_two</span><span class="p">)</span>
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-<div class="output_wrapper">
-<div class="output">
-
-
-<div class="output_area">
-
-    <div class="prompt"></div>
-
-
-<div class="output_subarea output_stream output_stdout output_text">
-<pre>vect_one has a magntiude of 9.487
-..and an angle of 1.25 degrees
-Vect_one:  (3.0, 9.0) &amp; Vect_two:  (3.0, 8.0)
-</pre>
-</div>
-</div>
-
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[&nbsp;]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span> 
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
-</div><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<p>No hassle! Let's try to explain some bits that MIGHT be confusing.</p>
-<p><strong><strong>abs</strong></strong>, just like the rest with double underscores on both ends is called magic methods (or dunder methods). <em><strong>abs</strong></em> is an absolute operator for numbers; it returns a positive value if provided a negative value; abs(-5) returns 5. This magic method won't serve any immediate goal in our vector class as it's quite okay to have negative values instead we retrofitted it to serve as our magnitude method.</p>
-<p>The <em>external</em> method, which as we saw is a class method and already explained. It simply allows for making instances. An example of this would be:</p>
-
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[7]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="c1">#external csv file imported</span>
-
-<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
-
-<span class="n">vec_file</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;XYs.csv&quot;</span><span class="p">)</span>
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[8]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">Vector2d</span><span class="o">.</span><span class="n">external</span><span class="p">(</span><span class="n">vec_file</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="p">:])</span>
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-<div class="output_wrapper">
-<div class="output">
-
-
-<div class="output_area">
-
-    <div class="prompt output_prompt">Out[8]:</div>
-
-
-
-
-<div class="output_text output_subarea output_execute_result">
-<pre>Vector2d(1.0, 6.0)</pre>
-</div>
-
-</div>
-
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
-</div><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<p>This is just the basic use of class methods, and if you'd like to see something interesting check the datetime package.</p>
-
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[&nbsp;]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span> 
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[&nbsp;]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span> 
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
-</div><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<p>Now, let's make an object person that can use the Vector class; our very own code example.</p>
-
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[9]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="k">class</span> <span class="nc">JohnPerson</span><span class="p">:</span>
-    <span class="n">NAME</span> <span class="o">=</span> <span class="s1">&#39;John&#39;</span>
-    
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vectorX</span><span class="p">,</span> <span class="n">vectorY</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">X</span> <span class="o">=</span> <span class="n">vectorX</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">Y</span> <span class="o">=</span> <span class="n">vectorY</span>
-    
-    <span class="k">def</span> <span class="nf">use_vector</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">vector</span> <span class="o">=</span> <span class="n">Vector2d</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">X</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Y</span><span class="p">)</span>  <span class="c1">#1*</span>
-        <span class="k">return</span> <span class="n">vector</span>
-    
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">name_of_person</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">NAME</span>
-    
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="c1">#vector&#39;s str returns a tuple only</span>
-        <span class="k">return</span> <span class="s2">&quot;My name is </span><span class="si">{0}</span><span class="s2"> person and I just instanced Vector</span><span class="si">{1}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">JohnPerson</span><span class="o">.</span><span class="n">name_of_person</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_vector</span><span class="p">())</span>
-    
-    <span class="fm">__repr__</span> <span class="o">=</span> <span class="fm">__str__</span>
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
-</div><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<p><em>1* : Read on <a href="https://realpython.com/inheritance-composition-python/">composition</a></em></p>
-
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[10]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">person1</span> <span class="o">=</span> <span class="n">JohnPerson</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
-<span class="n">person2</span> <span class="o">=</span> <span class="n">JohnPerson</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[11]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">person1</span><span class="o">.</span><span class="n">name_of_person</span><span class="p">(),</span> <span class="n">person2</span><span class="o">.</span><span class="n">name_of_person</span><span class="p">()</span>
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-<div class="output_wrapper">
-<div class="output">
-
-
-<div class="output_area">
-
-    <div class="prompt output_prompt">Out[11]:</div>
-
-
-
-
-<div class="output_text output_subarea output_execute_result">
-<pre>(&#39;John&#39;, &#39;John&#39;)</pre>
-</div>
-
-</div>
-
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[12]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">person1</span>
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-<div class="output_wrapper">
-<div class="output">
-
-
-<div class="output_area">
-
-    <div class="prompt output_prompt">Out[12]:</div>
-
-
-
-
-<div class="output_text output_subarea output_execute_result">
-<pre>My name is John person and I just instanced Vector(4.0, 5.0)</pre>
-</div>
-
-</div>
-
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[13]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">person1</span><span class="o">.</span><span class="n">NAME</span> <span class="o">=</span> <span class="s2">&quot;Fred&quot;</span> <span class="c1">#change person1&#39;s NAME to Fred; won&#39;t work as intended</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">person1</span><span class="p">)</span>
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-<div class="output_wrapper">
-<div class="output">
-
-
-<div class="output_area">
-
-    <div class="prompt"></div>
-
-
-<div class="output_subarea output_stream output_stdout output_text">
-<pre>My name is John person and I just instanced Vector(4.0, 5.0)
-</pre>
-</div>
-</div>
-
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[14]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="c1">#shows Fred still as it references the JohnPerson class itself, not the instance</span>
-<span class="n">person1</span><span class="o">.</span><span class="n">NAME</span>
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-<div class="output_wrapper">
-<div class="output">
-
-
-<div class="output_area">
-
-    <div class="prompt output_prompt">Out[14]:</div>
-
-
-
-
-<div class="output_text output_subarea output_execute_result">
-<pre>&#39;Fred&#39;</pre>
-</div>
-
-</div>
-
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[15]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">person2</span><span class="o">.</span><span class="n">NAME</span>
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-<div class="output_wrapper">
-<div class="output">
-
-
-<div class="output_area">
-
-    <div class="prompt output_prompt">Out[15]:</div>
-
-
-
-
-<div class="output_text output_subarea output_execute_result">
-<pre>&#39;John&#39;</pre>
-</div>
-
-</div>
-
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
-</div><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<h5 id="Conclusion:">Conclusion:<a class="anchor-link" href="#Conclusion:">&#182;</a></h5><p>Do not let OOP frustrate you.</p>
-
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
-</div><div class="inner_cell">
-<div class="text_cell_render border-box-sizing rendered_html">
-<h5 id="References:">References:<a class="anchor-link" href="#References:">&#182;</a></h5><ul>
-<li>Lucaino's <a href="https://www.oreilly.com/library/view/fluent-python/9781491946237/">Fluent Python</a></li>
-<li>Classmethod on <a href="https://www.programiz.com/python-programming/methods/built-in/classmethod">Programiz</a></li>
-</ul>
-
-</div>
-</div>
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[&nbsp;]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span> 
-</pre></div>
-
-    </div>
-</div>
-</div>
-
-</div>
- 
-
-
+.highlight .il { color: #666666 } /* Literal.Number.Integer.Long */
+</style>
 <script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
     var mathjaxscript = document.createElement('script');
     mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
@@ -1939,20 +1812,20 @@ Vect_one:  (3.0, 9.0) &amp; Vect_two:  (3.0, 8.0)
 
             <section class="post-info">
                 <div class="post-share">
-                    <a class="twitter" href="https://twitter.com/share?text=OOP: concise version&amp;url=/blog/2021/02/03/oop-concise-version/" onclick="window.open(this.href, 'twitter-share', 'width=550,height=235');return false;">
+                    <a class="twitter" href="https://twitter.com/share?text=OOP: concise version&amp;url=https://iameo.github.io/blog/2021/02/03/oop-concise-version/" onclick="window.open(this.href, 'twitter-share', 'width=550,height=235');return false;">
                     <i class="fa fa-twitter"></i><span class="hidden">Twitter</span>
                     </a>
-                    <a class="facebook" href="https://www.facebook.com/sharer.php?u=/blog/2021/02/03/oop-concise-version/" onclick="window.open(this.href, 'facebook-share','width=580,height=296');return false;">
+                    <a class="facebook" href="https://www.facebook.com/sharer.php?u=https://iameo.github.io/blog/2021/02/03/oop-concise-version/" onclick="window.open(this.href, 'facebook-share','width=580,height=296');return false;">
                     <i class="fa fa-facebook-f"></i><span class="hidden">Facebook</span>
                     </a>
-                    <a class="linkedin" href="https://www.linkedin.com/cws/share?url=/blog/2021/02/03/oop-concise-version/" onclick="window.open(this.href, 'linkedin-share', 'width=490,height=530');return false;">
+                    <a class="linkedin" href="https://www.linkedin.com/cws/share?url=https://iameo.github.io/blog/2021/02/03/oop-concise-version/" onclick="window.open(this.href, 'linkedin-share', 'width=490,height=530');return false;">
                         <i class="fa fa-linkedin"></i><span class="hidden">LinkedIn</span>
                     </a>
                     <div class="clear"></div>
                 </div>
 
                 <aside class="post-tags">
-<a href="/tag/oop.html">OOP</a><a href="/tag/math.html">math</a><a href="/tag/python.html">python</a><a href="/tag/class.html">class</a><a href="/tag/object.html">object</a>                </aside>
+<a href="https://iameo.github.io/tag/oop.html">OOP</a><a href="https://iameo.github.io/tag/math.html">math</a><a href="https://iameo.github.io/tag/python.html">python</a><a href="https://iameo.github.io/tag/class.html">class</a><a href="https://iameo.github.io/tag/object.html">object</a>                </aside>
 
                 <div class="clear"></div>
 
@@ -1984,7 +1857,7 @@ Vect_one:  (3.0, 9.0) &amp; Vect_two:  (3.0, 8.0)
 
 
   <!-- theme js -->
-  <script type="text/javascript" src="/theme/js/script.js"></script>
+  <script type="text/javascript" src="https://iameo.github.io/theme/js/script.js"></script>
 
     <!-- Global Site Tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-132444432-1"></script>
