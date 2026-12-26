@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  
+  <meta charset="utf-8">
+
+
+  <title> iameo | ML-CPT: clean, process, train</title>
+
+
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/> 
+  <meta name="referrer" content="origin" />
+  <meta name="generator" content="Pelican" />
+  <link href="https://iameo.github.io/" rel="canonical" />
+
+
+  <!--MATHJAX-->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/js-polyfills/0.1.43/polyfill.min.js" integrity="sha512-lvWiOP+aMKHllm4THsjzNleVuGOh0WGniJ3lgu/nvCbex1LlaQSxySUjAu/LTJw9FhnSL/PVYoQcckg1Q03+fQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  
+  <script>
+	MathJax = {
+  	tex: {
+    		inlineMath: [['$', '$'], ['\\(', '\\)']]
+  	}
+	};
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  <!-- Feed -->
+        <link href="https://iameo.github.io/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="iameo Full Atom Feed" />
+          <link href="https://iameo.github.io/feeds/ml.atom.xml" type="application/atom+xml" rel="alternate" title="iameo Categories Atom Feed" />
+
+  <!-- CSS for fontawesome and animate -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.0/animate.min.css"></script> -->
+
+
+  <!-- Jupyter css and customized css -->
+  <link href="https://iameo.github.io/theme/css/ipynb.css" type="text/css" rel="stylesheet">
+  <link href="https://iameo.github.io/theme/css/style.css" type="text/css" rel="stylesheet">
+
+
+
+ <!-- Code highlight color scheme -->
+      <link href="https://iameo.github.io/theme/css/code_blocks/github.css" rel="stylesheet">
+
+
+  <!-- CSS OVERRIDE -->
+
+  <!-- Custom fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,300" rel='stylesheet' type='text/css' />
+  <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet" type="text/css" />
+  <link href="https://fonts.googleapis.com/css2?family=Handlee&display=swap" rel="stylesheet">  
+
+  <!-- require -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- JQuery  --> 
+  <script src="https://cdn.jsdelivr.net/npm/jquery@4.1.0/dist/jquery.min.js" integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
+
+  <!-- plotly -->
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.1/plotly.min.js" integrity="sha256-NnoL8pAfzgliql63sjE7gLCeB/sUorGXAyGHF7sh208=" crossorigin="anonymous"></script>
+  <script>
+    // Charts in notebooks load Plotly through require(["plotly"]).
+    define("plotly", [], () => window.Plotly);
+  </script>
+
+
+  
+
+  <link href="https://iameo.github.io/blog/2023/07/24/ml-cpt-clean-process-train/" rel="canonical" />
+
+    <meta name="description" content="I built an app to do the boring parts of a hackathon. It did them, mostly.">
+
+    <meta name="author" content="Emmanuelo">
+
+    <meta name="tags" content="ml">
+    <meta name="tags" content="streamlit">
+    <meta name="tags" content="catboost">
+    <meta name="tags" content="smote">
+    <meta name="tags" content="classification">
+    <meta name="tags" content="hackathon">
+    <meta name="tags" content="python">
+
+
+
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="iameo"/>
+<meta property="og:title" content="ML-CPT: clean, process, train"/>
+<meta property="og:description" content="I built an app to do the boring parts of a hackathon. It did them, mostly."/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:url" content="https://iameo.github.io/blog/2023/07/24/ml-cpt-clean-process-train/"/>
+<meta property="og:type" content="article"/>
+<meta property="article:published_time" content="2023-07-24 20:00:00+01:00"/>
+<meta property="article:modified_time" content=""/>
+<meta property="article:author" content="https://iameo.github.io/author/emmanuelo.html">
+<meta property="article:section" content="ML"/>
+<meta property="article:tag" content="ml"/>
+<meta property="article:tag" content="streamlit"/>
+<meta property="article:tag" content="catboost"/>
+<meta property="article:tag" content="smote"/>
+<meta property="article:tag" content="classification"/>
+<meta property="article:tag" content="hackathon"/>
+<meta property="article:tag" content="python"/>
+<meta property="og:image" content="">
+
+<!-- Twitter Card -->
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "name": "ML-CPT: clean, process, train",
+  "headline": "ML-CPT: clean, process, train",
+  "datePublished": "2023-07-24 20:00:00+01:00",
+  "dateModified": "",
+  "author": {
+    "@type": "Person",
+    "name": "Emmanuelo",
+    "url": "https://iameo.github.io/author/emmanuelo.html"
+  },
+  "image": "",
+  "url": "https://iameo.github.io/blog/2023/07/24/ml-cpt-clean-process-train/",
+  "description": "I built ML-CPT after a Data Science Network (DSN) competition I had entered. My team spent a considerable amount of time cleaning the..."
+}
+</script>
+</head>
+<!--Body class -->
+<body class="home-template">
+
+<nav id="menu">
+  <a class="close-button">Close</a>
+  <div class="nav-wrapper">
+    <p class="nav-label">Menu</p>
+    <ul>
+
+              <li role="presentation"><a href="https://iameo.github.io/pages/contact-me.html">Contact Me</a></li>
+
+    </ul>
+  </div>
+</nav>
+    <!-- Progress bar -->
+    <div class="progress-container">
+        <span class="progress-bar"></span>
+    </div>
+
+    <!-- Page Header -->
+        <nav id="navigation">
+            <span id="home-button" class="nav-button">
+                <a class="home-button" href="https://iameo.github.io/" title="Home"><i class="ic ic-arrow-left"></i> Home</a>
+            </span>
+          <span id="menu-button" class="nav-button">
+            <a class="menu-button"><i class="ic ic-menu"></i> Menu</a>
+          </span>
+        </nav>
+
+
+  <section id="wrapper">
+    <a class="hidden-close"></a>
+
+    <!-- Post content -->
+    <main class="content" role="main">
+        <article class="post">
+        <div class="inner">
+            <section class="post-content">
+            <h2 class="article-title">ML-CPT: clean, process, train</h2>
+    <header>
+       
+  
+        <span class="post-meta">
+	    <i class="fa fa-user"></i>
+                <a href="https://iameo.github.io/author/emmanuelo.html">Emmanuelo</a>
+            | <i class="fa fa-calendar"></i> <time datetime="Mon 24 July 2023">Mon 24 July 2023</time>
+        </span>
+
+    </header>
+	 <p>I built ML-CPT after a Data Science Network (DSN) competition I had entered. My team spent a considerable amount of time cleaning the data, as is typical of any ML task, and only then got to the modelling. With something like this at hand, we could have had a first inference in under 10 minutes, and still pulled out the cleaned version of the data for manual work.</p>
+<div style="text-align: center">
+    <img class="force-display" src="https://media.tenor.com/ToI4KGJcIKEAAAAC/clean-cleaning.gif" alt="Kiki scrubbing a dirty floor by hand" style="width: 400px; max-width: 100%; height: auto">
+</div>
+
+<p>So, <a href="https://github.com/iameo/ml-cpt">ML-CPT</a> (Machine Learning - Clean, Process, Train) is a <a href="https://streamlit.io/">Streamlit</a> app that takes a train file and a test file, cleans both, trains a classifier and hands back a prediction file you can submit. No notebook required. It supports only classification tasks.</p>
+<p>This article reflects on what it does, and on a few things it does that I would not do again.</p>
+<h3 id="what-it-does">What it does</h3>
+<p>You upload two CSVs and scroll. In order, the app will:</p>
+<ul>
+<li>shrink the column types to save memory (a function borrowed from Kaggle, credit to <a href="https://www.kaggle.com/code/arjanso/reducing-dataframe-memory-size-by-65">@arjanso</a>)</li>
+<li>find columns with "date" in the name and split them into year, month, day and so on</li>
+<li>lowercase the text columns, so that Male and MALE stop being two different people</li>
+<li>drop columns with too much missing data (above 50% by default) and fill the rest</li>
+<li>plot features against the target</li>
+<li>drop unique or monotonic columns, get dummies, then scale</li>
+<li>balance the classes, if you ask: SMOTE, random oversampling or random undersampling</li>
+<li>train one of CatBoost, KNN, Random Forest or XGBoost, and report on it</li>
+</ul>
+<p>The point is that most of the cleaning is abstracted away, but not hidden. Many of the steps still prompt you with a dropdown or a slider, and some show the pandas code behind them, so you know what is happening underneath. The processed train and test files can be downloaded too, if you would rather take it from there yourself.</p>
+<p>When it is done you get balloons. Between November and March there's a chance of snow instead, for winter (or harmattan, depending on where you're reading this).</p>
+<p><img src="/images/mlcpt_upload.png" alt="ML-CPT after uploading the train and test files" title="ML-CPT upload" style="height: auto"></p>
+<p style="text-align: center; font-size: smaller">two files in, and a rather bold claim about memory</p>
+
+<h3 id="26-commits-in-a-day">26 commits in a day</h3>
+<p>The first real version went in at 23:18 on the 25th of January, 2021. The next day has 26 commits, and a good number of them are me negotiating with Heroku: "ipython dependency lowered for heroku", "updated requirements and once again, for heroku!", and, two minutes later, "updated requirements and once again, for heroku!..again".</p>
+<div style="text-align: center">
+    <img class="force-display" src="https://media.tenor.com/4I46642wy2oAAAAC/anime-typing.gif" alt="frantic typing on a laptop, terminal windows piling up" style="width: 400px; max-width: 100%; height: auto">
+</div>
+
+<p>There is also "fixed typo: I really can spell. I promsie".</p>
+<p>Heroku ended its free plans in November 2022. So, the surest way to try the app is to clone it and run it locally.</p>
+<h3 id="did-it-work">Did it work?</h3>
+<p>The README keeps one score: about 37.6% on Zindi's <a href="https://zindi.africa/competitions/umojahack-nigeria">UmojaHack Nigeria: AXA Vehicle Insurance Claim Challenge</a> using the base selections. The metric was F1, so that is less tragic than it sounds. Not a winning score, but a baseline for very little typing.</p>
+<h3 id="challenges">Challenges</h3>
+<p>Reading old code is humbling. Running it is worse. These all come from the sample data in the repo: 7,160 rows of building insurance, about 23% of them with a claim.</p>
+<p><strong>SMOTE makes the model look brilliant.</strong> CatBoost gets an F1 of about 30% on the held-out rows. Pick SMOTE from the dropdown and it becomes 82%. Yikes!</p>
+<div style="text-align: center">
+    <img class="force-display" src="https://media.tenor.com/xlslF88V3pQAAAAC/suspicious-side-eye.gif" alt="a cat giving a suspicious side eye" style="width: 250px; max-width: 100%; height: auto">
+</div>
+
+<p>It's not real. SMOTE creates new minority rows by interpolating between existing ones, and the app does this BEFORE splitting the data. The held-out set ends up full of synthetic rows, some of them built from neighbours sitting in the training set. That is, the model is marked on a paper it has partly seen.</p>
+<p>Fix: split first, then balance only the training part.</p>
+<pre>
+#split first
+X_train, X_val, y_train, y_val = train_test_split(
+    X, y, test_size=.4, random_state=seed)
+
+#then smote, train rows only
+smote = SMOTE(random_state=seed)
+X_train, y_train = smote.fit_resample(X_train, y_train)
+</pre>
+
+<p>Done this way, F1 lands between 33% and 38% over three seeds. Much less exciting, and much closer to what a leaderboard would tell you.</p>
+<p><strong>"MEMORY SAVED: 66.41 MB".</strong> From two files that come to about half a megabyte. The number is really the percentage of memory still in use after shrinking, so the saving is about a third. The label is just wrong.</p>
+<p><strong>Every building was occupied in 1970.</strong> The sample has a <code>Date_of_Occupancy</code> column holding plain years, like 1960. pandas reads that integer as 1,960 nanoseconds after the 1st of January, 1970. The app then announces "DATETIME COLUMNS PARSED SUCCESSFULLY."</p>
+<div style="text-align: center">
+    <img class="force-display" src="https://media.tenor.com/NqiHOG8cODMAAAAC/im-not-from-this-time-from-the-future.gif" alt="a man saying: I'm not from this time" style="width: 400px; max-width: 100%; height: auto">
+</div>
+
+<p><strong>The target can be a column I made up.</strong> The app adds a <code>marker</code> column to tell train rows from test rows, then guesses that the target is the last column, which is now <code>marker</code>. Unless your target is called "target", you have to pick it yourself. And if it is called anything else, the app crashes right after giving you the predictions, because the last chart looks for "target" by name.</p>
+<p><strong>XGBoost is on the menu but not in the kitchen.</strong> It is in the dropdown and missing from <code>requirements.txt</code>.</p>
+<h3 id="verdict">Verdict</h3>
+<p>It works for a first look at a small dataset, with DEFAULT balancing and one eye on the target column. For a score you have to defend, do the split yourself.</p>
+<p>The README says that if your dataset fails to parse, it's a sign for you to contribute. By that logic I have some pull requests to open.</p>
+<h3 id="references">References</h3>
+<p>ML-CPT <a href="https://github.com/iameo/ml-cpt">source code</a>.</p>
+<p>SMOTE and splitting: <a href="https://imbalanced-learn.org/stable/common_pitfalls.html">common pitfalls, imbalanced-learn</a>.</p>
+<p>Heroku: <a href="https://devcenter.heroku.com/changelog-items/2502">free plans are no longer available</a>.</p>
+            </section>
+
+            <section class="post-info">
+                <div class="post-share">
+                    <a class="twitter" href="https://twitter.com/share?text=ML-CPT: clean, process, train&amp;url=https://iameo.github.io/blog/2023/07/24/ml-cpt-clean-process-train/" onclick="window.open(this.href, 'twitter-share', 'width=550,height=235');return false;">
+                    <i class="fa fa-twitter"></i><span class="hidden">Twitter</span>
+                    </a>
+                    <a class="facebook" href="https://www.facebook.com/sharer.php?u=https://iameo.github.io/blog/2023/07/24/ml-cpt-clean-process-train/" onclick="window.open(this.href, 'facebook-share','width=580,height=296');return false;">
+                    <i class="fa fa-facebook-f"></i><span class="hidden">Facebook</span>
+                    </a>
+                    <a class="linkedin" href="https://www.linkedin.com/cws/share?url=https://iameo.github.io/blog/2023/07/24/ml-cpt-clean-process-train/" onclick="window.open(this.href, 'linkedin-share', 'width=490,height=530');return false;">
+                        <i class="fa fa-linkedin"></i><span class="hidden">LinkedIn</span>
+                    </a>
+                    <div class="clear"></div>
+                </div>
+
+                <aside class="post-tags">
+<a href="https://iameo.github.io/tag/ml.html">ml</a><a href="https://iameo.github.io/tag/streamlit.html">streamlit</a><a href="https://iameo.github.io/tag/catboost.html">catboost</a><a href="https://iameo.github.io/tag/smote.html">smote</a><a href="https://iameo.github.io/tag/classification.html">classification</a><a href="https://iameo.github.io/tag/hackathon.html">hackathon</a><a href="https://iameo.github.io/tag/python.html">python</a>                </aside>
+
+                <div class="clear"></div>
+
+
+                </section>
+
+
+                <aside class="post-nav">
+                    <div class="clear"></div>
+                </aside>
+
+            </div>
+        </article>
+    </main>
+      <!-- Body class -->
+    <div id="body-class" style="display: none;" class=""></div>
+
+    <footer id="footer" style="bottom: 0; height: 2.5rem; width: 100%; position: absolute; margin-top: 2rem;">
+      <div class="inner">
+        <section class="credits">
+
+
+          <span class="credits-theme">Theme <a href="https://github.com/iameo/atyna" rel="nofollow">atyna</a></span>
+          <span class="credits-software">Published with <a href="https://github.com/getpelican/pelican" rel="nofollow">Pelican</a></span>
+        </section>
+      </div>
+    </footer>
+  </section>
+
+
+  <!-- theme js -->
+  <script type="text/javascript" src="https://iameo.github.io/theme/js/script.js"></script>
+
+    <!-- Global Site Tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-132444432-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-132444432-1', { 'anonymize_ip': true });
+    </script>
+    
+
+
+
+</body>
+
+</html>

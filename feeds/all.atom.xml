@@ -1,5 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>iameo</title><link href="https://iameo.github.io/" rel="alternate"/><link href="https://iameo.github.io/feeds/all.atom.xml" rel="self"/><id>https://iameo.github.io/</id><updated>2023-07-17T22:34:00+01:00</updated><entry><title>Hackathon &amp; me</title><link href="https://iameo.github.io/blog/2023/07/17/hackathon-me/" rel="alternate"/><published>2023-07-17T22:34:00+01:00</published><updated>2023-07-17T22:34:00+01:00</updated><author><name>Emmanuelo</name></author><id>tag:iameo.github.io,2023-07-17:/blog/2023/07/17/hackathon-me/</id><summary type="html">&lt;p&gt;&lt;em&gt;Hackathon to hack...&lt;/em&gt;&lt;/p&gt;</summary><content type="html">&lt;p&gt;&lt;a href="https://corporate.hackathon.com/articles/machine-learning-hackathon-guide-everything-you-need-to-know"&gt;Machine Learning Hackathons&lt;/a&gt; serve as a recreational activity, for me. And until last night, my last indulgence — sometime around 2021;  pre-COVID-19 era, on the Zindi Platform. Half the intent is to acknowledge that I've recently taken up &lt;a href="https://zindi.africa/competitions/free-ai-classes-in-every-city-hackathon-2023"&gt;DSN and Microsoft Skills for Job&lt;/a&gt; as a pastime with an underlying research angle, and so far I've come to enjoy the entire process all over again. It's thrilling to see how minor adjustments can move one up the leaderboard. Self-gratification and then, possibly, the inevitable shakedown as other similarly skilled data scientists improve on their model.&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>iameo</title><link href="https://iameo.github.io/" rel="alternate"/><link href="https://iameo.github.io/feeds/all.atom.xml" rel="self"/><id>https://iameo.github.io/</id><updated>2023-07-24T20:00:00+01:00</updated><entry><title>ML-CPT: clean, process, train</title><link href="https://iameo.github.io/blog/2023/07/24/ml-cpt-clean-process-train/" rel="alternate"/><published>2023-07-24T20:00:00+01:00</published><updated>2023-07-24T20:00:00+01:00</updated><author><name>Emmanuelo</name></author><id>tag:iameo.github.io,2023-07-24:/blog/2023/07/24/ml-cpt-clean-process-train/</id><summary type="html">&lt;p&gt;&lt;em&gt;I built an app to do the boring parts of a hackathon. It did them, mostly.&lt;/em&gt;&lt;/p&gt;</summary><content type="html">&lt;p&gt;I built ML-CPT after a Data Science Network (DSN) competition I had entered. My team spent a considerable amount of time cleaning the data, as is typical of any ML task, and only then got to the modelling. With something like this at hand, we could have had a first inference in under 10 minutes, and still pulled out the cleaned version of the data for manual work.&lt;/p&gt;
+&lt;div style="text-align: center"&gt;
+    &lt;img class="force-display" src="https://media.tenor.com/ToI4KGJcIKEAAAAC/clean-cleaning.gif" alt="Kiki scrubbing a dirty floor by hand" style="width: 400px; max-width: 100%; height: auto"&gt;
+&lt;/div&gt;
+
+&lt;p&gt;So, &lt;a href="https://github.com/iameo/ml-cpt"&gt;ML-CPT&lt;/a&gt; (Machine Learning - Clean, Process, Train) is a &lt;a href="https://streamlit.io/"&gt;Streamlit&lt;/a&gt; app that takes a train file and a test file, cleans both, trains a classifier and hands back a prediction file you can submit. No notebook required. It supports only classification tasks.&lt;/p&gt;
+&lt;p&gt;This article reflects on what it does, and on a few things it does that I would not do again.&lt;/p&gt;
+&lt;h3 id="what-it-does"&gt;What it does&lt;/h3&gt;
+&lt;p&gt;You upload two CSVs and scroll. In order, the app will:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;shrink the column types to save memory (a function borrowed from Kaggle, credit to &lt;a href="https://www.kaggle.com/code/arjanso/reducing-dataframe-memory-size-by-65"&gt;@arjanso&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;find columns with "date" in the name and split them into year, month, day and so on&lt;/li&gt;
+&lt;li&gt;lowercase the text columns, so that Male and MALE stop being two different people&lt;/li&gt;
+&lt;li&gt;drop columns with too much missing data (above 50% by default) and fill the rest&lt;/li&gt;
+&lt;li&gt;plot features against the target&lt;/li&gt;
+&lt;li&gt;drop unique or monotonic columns, get dummies, then scale&lt;/li&gt;
+&lt;li&gt;balance the classes, if you ask: SMOTE, random oversampling or random undersampling&lt;/li&gt;
+&lt;li&gt;train one of CatBoost, KNN, Random Forest or XGBoost, and report on it&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The point is that most of the cleaning is abstracted away, but not hidden. Many of the steps still prompt you with a dropdown or a slider, and some show the pandas code behind them, so you know what is happening underneath. The processed train and test files can be downloaded too, if you would rather take it from there yourself.&lt;/p&gt;
+&lt;p&gt;When it is done you get balloons. Between November and March there's a chance of snow instead, for winter (or harmattan, depending on where you're reading this).&lt;/p&gt;
+&lt;p&gt;&lt;img src="/images/mlcpt_upload.png" alt="ML-CPT after uploading the train and test files" title="ML-CPT upload" style="height: auto"&gt;&lt;/p&gt;
+&lt;p style="text-align: center; font-size: smaller"&gt;two files in, and a rather bold claim about memory&lt;/p&gt;
+
+&lt;h3 id="26-commits-in-a-day"&gt;26 commits in a day&lt;/h3&gt;
+&lt;p&gt;The first real version went in at 23:18 on the 25th of January, 2021. The next day has 26 commits, and a good number of them are me negotiating with Heroku: "ipython dependency lowered for heroku", "updated requirements and once again, for heroku!", and, two minutes later, "updated requirements and once again, for heroku!..again".&lt;/p&gt;
+&lt;div style="text-align: center"&gt;
+    &lt;img class="force-display" src="https://media.tenor.com/4I46642wy2oAAAAC/anime-typing.gif" alt="frantic typing on a laptop, terminal windows piling up" style="width: 400px; max-width: 100%; height: auto"&gt;
+&lt;/div&gt;
+
+&lt;p&gt;There is also "fixed typo: I really can spell. I promsie".&lt;/p&gt;
+&lt;p&gt;Heroku ended its free plans in November 2022. So, the surest way to try the app is to clone it and run it locally.&lt;/p&gt;
+&lt;h3 id="did-it-work"&gt;Did it work?&lt;/h3&gt;
+&lt;p&gt;The README keeps one score: about 37.6% on Zindi's &lt;a href="https://zindi.africa/competitions/umojahack-nigeria"&gt;UmojaHack Nigeria: AXA Vehicle Insurance Claim Challenge&lt;/a&gt; using the base selections. The metric was F1, so that is less tragic than it sounds. Not a winning score, but a baseline for very little typing.&lt;/p&gt;
+&lt;h3 id="challenges"&gt;Challenges&lt;/h3&gt;
+&lt;p&gt;Reading old code is humbling. Running it is worse. These all come from the sample data in the repo: 7,160 rows of building insurance, about 23% of them with a claim.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;SMOTE makes the model look brilliant.&lt;/strong&gt; CatBoost gets an F1 of about 30% on the held-out rows. Pick SMOTE from the dropdown and it becomes 82%. Yikes!&lt;/p&gt;
+&lt;div style="text-align: center"&gt;
+    &lt;img class="force-display" src="https://media.tenor.com/xlslF88V3pQAAAAC/suspicious-side-eye.gif" alt="a cat giving a suspicious side eye" style="width: 250px; max-width: 100%; height: auto"&gt;
+&lt;/div&gt;
+
+&lt;p&gt;It's not real. SMOTE creates new minority rows by interpolating between existing ones, and the app does this BEFORE splitting the data. The held-out set ends up full of synthetic rows, some of them built from neighbours sitting in the training set. That is, the model is marked on a paper it has partly seen.&lt;/p&gt;
+&lt;p&gt;Fix: split first, then balance only the training part.&lt;/p&gt;
+&lt;pre&gt;
+#split first
+X_train, X_val, y_train, y_val = train_test_split(
+    X, y, test_size=.4, random_state=seed)
+
+#then smote, train rows only
+smote = SMOTE(random_state=seed)
+X_train, y_train = smote.fit_resample(X_train, y_train)
+&lt;/pre&gt;
+
+&lt;p&gt;Done this way, F1 lands between 33% and 38% over three seeds. Much less exciting, and much closer to what a leaderboard would tell you.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;"MEMORY SAVED: 66.41 MB".&lt;/strong&gt; From two files that come to about half a megabyte. The number is really the percentage of memory still in use after shrinking, so the saving is about a third. The label is just wrong.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Every building was occupied in 1970.&lt;/strong&gt; The sample has a &lt;code&gt;Date_of_Occupancy&lt;/code&gt; column holding plain years, like 1960. pandas reads that integer as 1,960 nanoseconds after the 1st of January, 1970. The app then announces "DATETIME COLUMNS PARSED SUCCESSFULLY."&lt;/p&gt;
+&lt;div style="text-align: center"&gt;
+    &lt;img class="force-display" src="https://media.tenor.com/NqiHOG8cODMAAAAC/im-not-from-this-time-from-the-future.gif" alt="a man saying: I'm not from this time" style="width: 400px; max-width: 100%; height: auto"&gt;
+&lt;/div&gt;
+
+&lt;p&gt;&lt;strong&gt;The target can be a column I made up.&lt;/strong&gt; The app adds a &lt;code&gt;marker&lt;/code&gt; column to tell train rows from test rows, then guesses that the target is the last column, which is now &lt;code&gt;marker&lt;/code&gt;. Unless your target is called "target", you have to pick it yourself. And if it is called anything else, the app crashes right after giving you the predictions, because the last chart looks for "target" by name.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;XGBoost is on the menu but not in the kitchen.&lt;/strong&gt; It is in the dropdown and missing from &lt;code&gt;requirements.txt&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id="verdict"&gt;Verdict&lt;/h3&gt;
+&lt;p&gt;It works for a first look at a small dataset, with DEFAULT balancing and one eye on the target column. For a score you have to defend, do the split yourself.&lt;/p&gt;
+&lt;p&gt;The README says that if your dataset fails to parse, it's a sign for you to contribute. By that logic I have some pull requests to open.&lt;/p&gt;
+&lt;h3 id="references"&gt;References&lt;/h3&gt;
+&lt;p&gt;ML-CPT &lt;a href="https://github.com/iameo/ml-cpt"&gt;source code&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;SMOTE and splitting: &lt;a href="https://imbalanced-learn.org/stable/common_pitfalls.html"&gt;common pitfalls, imbalanced-learn&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Heroku: &lt;a href="https://devcenter.heroku.com/changelog-items/2502"&gt;free plans are no longer available&lt;/a&gt;.&lt;/p&gt;</content><category term="ML"/><category term="ml"/><category term="streamlit"/><category term="catboost"/><category term="smote"/><category term="classification"/><category term="hackathon"/><category term="python"/></entry><entry><title>Hackathon &amp; me</title><link href="https://iameo.github.io/blog/2023/07/17/hackathon-me/" rel="alternate"/><published>2023-07-17T22:34:00+01:00</published><updated>2023-07-17T22:34:00+01:00</updated><author><name>Emmanuelo</name></author><id>tag:iameo.github.io,2023-07-17:/blog/2023/07/17/hackathon-me/</id><summary type="html">&lt;p&gt;&lt;em&gt;Hackathon to hack...&lt;/em&gt;&lt;/p&gt;</summary><content type="html">&lt;p&gt;&lt;a href="https://corporate.hackathon.com/articles/machine-learning-hackathon-guide-everything-you-need-to-know"&gt;Machine Learning Hackathons&lt;/a&gt; serve as a recreational activity, for me. And until last night, my last indulgence — sometime around 2021;  pre-COVID-19 era, on the Zindi Platform. Half the intent is to acknowledge that I've recently taken up &lt;a href="https://zindi.africa/competitions/free-ai-classes-in-every-city-hackathon-2023"&gt;DSN and Microsoft Skills for Job&lt;/a&gt; as a pastime with an underlying research angle, and so far I've come to enjoy the entire process all over again. It's thrilling to see how minor adjustments can move one up the leaderboard. Self-gratification and then, possibly, the inevitable shakedown as other similarly skilled data scientists improve on their model.&lt;/p&gt;
 &lt;p&gt;Basically, one's position on the leaderboard reflects only on some subset of the whole dataset provided by the organizers until end of the competition. Hence, &lt;em&gt;shakedown&lt;/em&gt;. There are other technicalities (for instance, "overfitting to the holdout") to it but that would be a bore. &lt;a href="https://arxiv.org/abs/1502.04585"&gt;Read this paper&lt;/a&gt; if you have an interest in the shenanigan that can be the leaderboard.&lt;/p&gt;
 &lt;p&gt;Every ML competition takes on the same format: Objective, Timeline, Data (partially or fully provided, depending on the learning; typically partitioned), Evaluation method, Prize(ranging from points to &lt;strong&gt;$$&lt;/strong&gt;, even jobs), and RULES. And this one is no different:&lt;/p&gt;
 &lt;blockquote&gt;
